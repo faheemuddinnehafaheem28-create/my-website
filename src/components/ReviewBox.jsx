@@ -6,7 +6,7 @@ function ReviewBox ({plantId, plantName}){
     const [comment, setComment] = useState("");
 
     const fetchReviews = () => {
-        fetch(`http://localhost:7000/api/reviews/${plantId}`)
+        fetch(`https://plantmatch-backend.vercel.app/api/reviews/${plantId}`)
         .then(res => res.json())
         .then (data => setReviews(data));
     };
@@ -16,7 +16,7 @@ function ReviewBox ({plantId, plantName}){
     }, [plantId]);
 
     const handleSubmit = async () => {
-        await fetch("http://localhost:7000/api/reviews", {
+        await fetch("https://plantmatch-backend.vercel.app/api/reviews", {
             method: "POST",
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify({plantId, plantName, rating, comment, userName: "Neha"})

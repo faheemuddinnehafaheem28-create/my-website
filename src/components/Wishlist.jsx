@@ -6,7 +6,7 @@ function Wishlist(){
     const {addToCart: addToCartContext} = useContext(CartContext)
 
     useEffect(() => {
-        fetch("http://localhost:7000/api/wishlist")
+        fetch("https://plantmatch-backend.vercel.app/api/wishlist")
         .then(res => res.json())
         .then(data => {
             console.log(data);
@@ -15,7 +15,7 @@ function Wishlist(){
     }, []);
 
     const removeItem = async (item) => {
-        await fetch(`http://localhost:7000/api/wishlist/${item._id || item.plantId}`,
+        await fetch(`https://plantmatch-backend.vercel.app/api/wishlist/${item._id || item.plantId}`,
              {method: "DELETE"});
         setWishlist(wishlist.filter(i => i._id !== (item._id || item.plantId)));
     };
@@ -36,7 +36,7 @@ function Wishlist(){
         addToCartContext(plantForCart);
 
 
-        await fetch("http://localhost:7000/api/cart", {
+        await fetch("https://plantmatch-backend.vercel.app/api/cart", {
             method: "POST",
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify({

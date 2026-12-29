@@ -47,16 +47,16 @@ function AdminPanel(){
 
     useEffect(() => {
         if (isLogin){
-        fetch("http://localhost:7000/api/contact/get")
+        fetch("https://plantmatch-backend.vercel.app/api/contact/get")
         .then(r=>r.json())
         .then(d=> { console.log("CONTACT:", d); setContacts(d.data || d); });
-         fetch("http://localhost:7000/api/donate/get")
+         fetch("https://plantmatch-backend.vercel.app/api/donate/get")
         .then(r=>r.json())
         .then(d=> { console.log("DONATE:", d); setDonations(d.data || d); });
-         fetch("http://localhost:7000/api/testimonial/get")
+         fetch("https://plantmatch-backend.vercel.app/api/testimonial/get")
         .then(r=>r.json())
         .then(d=>{ console.log("TESTMONIAL:", d); setTestimonials(d.data || d); });
-        fetch("http://localhost:7000/api/orders/get")
+        fetch("https://plantmatch-backend.vercel.app/api/orders/get")
         .then(r=>r.json())
         .then(d=>{ console.log("ORDERS:", d); setOrders(d.data || d); });
         }
@@ -67,7 +67,7 @@ function AdminPanel(){
         const confirm = window.confirm("Deleted Now!");
         if(!confirm) return;
         try{
-            await fetch(`"http://localhost:7000/api/orders/delete/${id}`, {
+            await fetch(`"https://plantmatch-backend.vercel.app/api/orders/delete/${id}`, {
                 method: "DELETE",
             });
             setOrders(orders.filter((o) => o._id !== id));
@@ -82,7 +82,7 @@ function AdminPanel(){
         const confirm = window.confirm("Delete this donation?");
         if(!confirm) return;
         try{
-            await fetch(`http://localhost:7000/api/donate/delete/${id}`,{
+            await fetch(`https://plantmatch-backend.vercel.app/api/donate/delete/${id}`,{
                 method: "DELETE",
             });
             setDonations(donations.filter((d) => d._id !== id));
@@ -97,7 +97,7 @@ function AdminPanel(){
         const confirm = window.confirm("Delete this contact?");
         if(!confirm) return;
         try{
-            await fetch(`http://localhost:7000/api/contact/delete/${id}`,{
+            await fetch(`https://plantmatch-backend.vercel.app/api/contact/delete/${id}`,{
                 method: "DELETE",
             });
             setContacts(contacts.filter((d) => d._id !== id));
@@ -112,7 +112,7 @@ function AdminPanel(){
         const confirm = window.confirm("Delete this testimonials?");
         if(!confirm) return;
         try{
-            await fetch(`http://localhost:7000/api/testimonial/delete/${id}`,{
+            await fetch(`https://plantmatch-backend.vercel.app/api/testimonial/delete/${id}`,{
                 method: "DELETE",
             });
             setTestimonials(testimonials.filter((d) => d._id !== id));
@@ -126,7 +126,7 @@ function AdminPanel(){
     const handleStatusChange = async (id, currentStatus) => {
         const newSatus = currentStatus === "Pending" ? "Delivered" : "Pending";
         try{
-            await fetch(`http://localhost:7000/api/orders/update-status/${id}`,{
+            await fetch(`https://plantmatch-backend.vercel.app/api/orders/update-status/${id}`,{
                 method: "PUT",
                 headers: {"Content-Type": "application/json"},
                 body: JSON.stringify({status: newSatus})

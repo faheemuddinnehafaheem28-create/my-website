@@ -13,7 +13,7 @@ const handleSubmit = async (e) => {
         return;
     }
     try{
-        const res = await fetch("http://localhost:7000/api/contact/post", {
+        const res = await fetch("https://plantmatch-backend.vercel.app/api/contact/post", {
             method: "POST",
             headers: {"Content-Type" : "application/json"},
             body: JSON.stringify(form)

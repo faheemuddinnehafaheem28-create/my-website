@@ -21,7 +21,7 @@ function Plant({search}){
 
 
     useEffect(() =>{
-        fetch("http://localhost:7000/api/plants")
+        fetch("https://plantmatch-backend.vercel.app/api/plants")
             .then(res => res.json())
             .then(data =>{
                 console.log("Data from backend", data);         
@@ -37,7 +37,7 @@ function Plant({search}){
                 plantName: singlePlant.name,
                 plantPrice: singlePlant.price || 500
             };
-            await fetch("http://localhost:7000/api/wishlist/add", {
+            await fetch("https://plantmatch-backend.vercel.app/api/wishlist/add", {
                 method: "POST",
                 headers: {"Content-Type": "application/json"},
                 body: JSON.stringify(data)

@@ -6,7 +6,7 @@ const Testimonials = () => {
 
     const handleSubmit = async () => {
         try{
-            const res = await fetch("http://localhost:7000/api/testimonial/post", {
+            const res = await fetch("https://plantmatch-backend.vercel.app/api/testimonial/post", {
                 method: "POST",
                 headers: {"Content-Type": "application/json"},
                 body: JSON.stringify({

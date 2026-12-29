@@ -31,7 +31,7 @@ const handleConfirmOrder = async () => {
 
     try{
         for (let item of cart){
-            await fetch("http://localhost:7000/api/orders/post", {
+            await fetch("https://plantmatch-backend.vercel.app/api/orders/post", {
                 method: "POST",
                 headers: {"Content-Type": "application/json"},
                 body: JSON.stringify({

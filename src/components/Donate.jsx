@@ -45,7 +45,7 @@ function Donate(){
         try{
             const selectedPlan = plans.find(p => p.price === selectedAmount);
 
-            const response = await fetch("http://localhost:7000/api/donate/post", {
+            const response = await fetch("https://plantmatch-backend.vercel.app/api/donate/post", {
                 method: "POST",
                 headers: {"Content-Type": "application/json"},
                 body: JSON.stringify({

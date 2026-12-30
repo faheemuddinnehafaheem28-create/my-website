@@ -301,7 +301,7 @@ function AdminPanel(){
 
             {activeTab === "testimonials" && (
                 <div>
-                    <h2 style={{color: "#2e7d32"}}>🌿User Testimoinals</h2>
+                    <h2 style={{color: "#2e7d32"}}>🌿User Testimonials</h2>
                     <p style={{color: "#666"}}>All user feedback and reviews!</p>
                     <table style={{width: "100%", borderCollapse: "collapse", margin: "15px"}}>
                         <thead>
